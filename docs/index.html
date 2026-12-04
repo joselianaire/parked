@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>ParkEd</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ParkEd">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#30343b">
+<link rel="apple-touch-icon" href="icon-180.png">
 <style>
 :root{
   /* layout: road-sign controls over a painted asphalt lot. Green guide signs carry the reading, stencil paint carries the numbers. */
@@ -603,8 +609,8 @@ const Cloud = { state: 'local', ref: null, busy: false, dirty: false, timer: 0, 
 let onSaveState = function () {};
 
 function defaultSave() {
-  return { v: 1, epoch: 0, t: 0, profile: { tag: 'spearcamarus', name: 'Elliot Xyan' }, stars: {}, skills: {}, car: 'muscle', cars: {},
-    horn: 'beep', plate: 'ELLIOT', opt: { sound: true, voice: true, lefty: false, all: false }, stat: { parks: 0, bumps: 0, wrong: 0, cones: 0 },
+  return { v: 1, epoch: 0, t: 0, profile: { tag: 'driver', name: 'Driver' }, stars: {}, skills: {}, car: 'muscle', cars: {},
+    horn: 'beep', plate: 'DRIVER', opt: { sound: true, voice: true, lefty: false, all: false }, stat: { parks: 0, bumps: 0, wrong: 0, cones: 0 },
     // help: 3 = lots, 2 = some, 1 = on my own. streak and miss drive the offer to lower or raise it.
     help: { read: 2, math: 2, drive: 2 }, helpSet: false, streak: { read: 0, math: 0 }, miss: { read: 0, math: 0 }, seen: {} };
 }
@@ -767,7 +773,7 @@ function paintOpen(p) { return S.opt.all || totalStars() >= (p[3] || 0); }
 function cfgOf(id) { return S.cars[id] || (S.cars[id] = defaultCfg(id)); }
 function helpOf(k) { return (S.help && S.help[k]) || 2; }
 const HELP_NAMES = ['', 'On my own', 'Some help', 'Lots of help'];
-function firstName() { return String(S.profile.name || 'Elliot').trim().split(/\s+/)[0] || 'Elliot'; }
+function firstName() { return String(S.profile.name || 'Driver').trim().split(/\s+/)[0] || 'Driver'; }
 function worldDone(w) { for (let i = w * PER_WORLD; i < (w + 1) * PER_WORLD; i++) if (!S.stars[i]) return false; return true; }
 const RANKS = [[0, 'Rookie Driver'], [10, 'Careful Driver'], [25, 'Parking Pro'], [45, 'Road Scholar'], [70, 'Parking Master'], [100, 'Parking Legend']];
 function rankOf(n) { let r = RANKS[0][1]; RANKS.forEach(x => { if (n >= x[0]) r = x[1]; }); return r; }
@@ -1516,7 +1522,7 @@ const GEN = {
   spell(r, a, n, env) {
     let w, big = null, text, shown;
     if (a.name) {
-      w = String(env.name || 'Elliot').toUpperCase().replace(/[^A-Z]/g, '').slice(0, n) || 'ELLIOT';
+      w = String(env.name || 'Driver').toUpperCase().replace(/[^A-Z]/g, '').slice(0, n) || 'DRIVER';
       shown = cap(w.toLowerCase());
       text = 'Spell your name. Park on each letter in order.';
     } else {
@@ -1672,7 +1678,7 @@ const GEN = {
       why: l => `${s + 2 * by} and ${by} more is not ${l}.` };
   },
   story(r, a, n, env) {
-    const op = a.op === 'mix' ? r.pick(['add', 'sub']) : a.op, N = env.name || 'Elliot', top = stageTop(5, a.max, env), low = Math.max(4, stageLow(5, a.max, env));
+    const op = a.op === 'mix' ? r.pick(['add', 'sub']) : a.op, N = env.name || 'Driver', top = stageTop(5, a.max, env), low = Math.max(4, stageLow(5, a.max, env));
     let x, y, c, text;
     if (op === 'add') { c = r.int(low, top); x = r.int(2, c - 2); y = c - x; text = r.pick(ADD_STORIES)(x, y, N); }
     else { x = r.int(low, top); y = r.int(2, x - 2); c = x - y; text = r.pick(SUB_STORIES)(x, y, N); }

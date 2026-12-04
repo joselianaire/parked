@@ -46,7 +46,7 @@ const only = process.argv[2] != null ? [Number(process.argv[2])] : A.LEVELS.map(
 for (const i of only) {
   const seeds = A.LEVELS[i].q[0] === 'scene' ? [11, 22, 33, 44, 55, 66] : [11, 22];
   for (const seed of seeds) {
-    const lv = A.buildLevel(i, seed, { name: 'Elliot' });
+    const lv = A.buildLevel(i, seed, { name: 'Driver' });
     const notes = [];
     if (A.hitStatic(A.carBox(lv.start[0], lv.start[1], lv.start[2], big), lv)) notes.push('START BLOCKED');
     const okCount = lv.answers.filter(s => s.ok).length;

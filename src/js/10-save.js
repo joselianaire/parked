@@ -8,8 +8,8 @@ const Cloud = { state: 'local', ref: null, busy: false, dirty: false, timer: 0, 
 let onSaveState = function () {};
 
 function defaultSave() {
-  return { v: 1, epoch: 0, t: 0, profile: { tag: 'spearcamarus', name: 'Elliot Xyan' }, stars: {}, skills: {}, car: 'muscle', cars: {},
-    horn: 'beep', plate: 'ELLIOT', opt: { sound: true, voice: true, lefty: false, all: false }, stat: { parks: 0, bumps: 0, wrong: 0, cones: 0 },
+  return { v: 1, epoch: 0, t: 0, profile: { tag: 'driver', name: 'Driver' }, stars: {}, skills: {}, car: 'muscle', cars: {},
+    horn: 'beep', plate: 'DRIVER', opt: { sound: true, voice: true, lefty: false, all: false }, stat: { parks: 0, bumps: 0, wrong: 0, cones: 0 },
     // help: 3 = lots, 2 = some, 1 = on my own. streak and miss drive the offer to lower or raise it.
     help: { read: 2, math: 2, drive: 2 }, helpSet: false, streak: { read: 0, math: 0 }, miss: { read: 0, math: 0 }, seen: {} };
 }
@@ -172,7 +172,7 @@ function paintOpen(p) { return S.opt.all || totalStars() >= (p[3] || 0); }
 function cfgOf(id) { return S.cars[id] || (S.cars[id] = defaultCfg(id)); }
 function helpOf(k) { return (S.help && S.help[k]) || 2; }
 const HELP_NAMES = ['', 'On my own', 'Some help', 'Lots of help'];
-function firstName() { return String(S.profile.name || 'Elliot').trim().split(/\s+/)[0] || 'Elliot'; }
+function firstName() { return String(S.profile.name || 'Driver').trim().split(/\s+/)[0] || 'Driver'; }
 function worldDone(w) { for (let i = w * PER_WORLD; i < (w + 1) * PER_WORLD; i++) if (!S.stars[i]) return false; return true; }
 const RANKS = [[0, 'Rookie Driver'], [10, 'Careful Driver'], [25, 'Parking Pro'], [45, 'Road Scholar'], [70, 'Parking Master'], [100, 'Parking Legend']];
 function rankOf(n) { let r = RANKS[0][1]; RANKS.forEach(x => { if (n >= x[0]) r = x[1]; }); return r; }

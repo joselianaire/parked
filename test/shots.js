@@ -38,7 +38,7 @@ const shot = (page, name) => page.screenshot({ path: path.join(OUT, name + '.png
 const richSave = () => {
   const stars = {};
   for (let i = 0; i < 17; i++) stars[i] = i % 3 === 1 ? 2 : 3;
-  return { v: 1, epoch: 0, t: 1000, profile: { tag: 'spearcamarus', name: 'Elliot Xyan' }, stars, car: 'muscle', cars: {}, horn: 'beep', plate: 'ELLIOT',
+  return { v: 1, epoch: 0, t: 1000, profile: { tag: 'driver', name: 'Driver' }, stars, car: 'muscle', cars: {}, horn: 'beep', plate: 'DRIVER',
     skills: { 'read.word': [6, 1], 'read.color': [3, 0], 'read.numword': [2, 1], 'math.count': [5, 0], 'math.order': [3, 2], 'math.compare': [2, 0], 'math.add': [7, 3] },
     opt: { sound: true, voice: true, lefty: false, all: false }, stat: { parks: 30, bumps: 12, wrong: 7, cones: 4 },
     help: { read: 2, math: 2, drive: 2 }, helpSet: true, seen: SEEN_ALL() };
@@ -170,7 +170,7 @@ async function park(page, pick) { // put the car into a stall and let the game n
     await shot(page, 'b10-spell-name-midway');
     await finish(page);
     const sp = await page.textContent('#modal .explain').catch(() => null);
-    check('spelling the name finishes after six letters', sp === 'E-L-L-I-O-T spells Elliot.', String(sp));
+    check('spelling the name finishes after six letters', sp === 'D-R-I-V-E-R spells Driver.', String(sp));
     await shot(page, 'b11-spell-complete');
 
     // every level, as contact sheets
@@ -225,8 +225,8 @@ async function park(page, pick) { // put the car into a stall and let the game n
 
   if (only === 'all' || only === 'f') {
     // ---- F: saved progress in the account (a stand-in for the real store): merge on load, write after a level ----
-    const remote = { v: 1, epoch: 0, t: 500, profile: { tag: 'spearcamarus', name: 'Elliot Xyan' }, stars: { 0: 3, 1: 3, 2: 2, 3: 1 }, skills: { 'math.count': [1, 0] }, car: 'pickup', cars: {}, horn: 'toot', plate: 'ELLIOT', opt: { sound: true, voice: true, lefty: false, all: false }, stat: { parks: 4, bumps: 1, wrong: 0, cones: 0 } };
-    const local = { v: 1, epoch: 0, t: 100, profile: { tag: 'spearcamarus', name: 'Elliot Xyan' }, stars: { 0: 2, 3: 3, 4: 2 }, skills: {}, car: 'muscle', cars: {}, horn: 'beep', plate: 'ELLIOT', opt: { sound: true, voice: true, lefty: false, all: false }, stat: { parks: 3, bumps: 0, wrong: 0, cones: 0 } };
+    const remote = { v: 1, epoch: 0, t: 500, profile: { tag: 'driver', name: 'Driver' }, stars: { 0: 3, 1: 3, 2: 2, 3: 1 }, skills: { 'math.count': [1, 0] }, car: 'pickup', cars: {}, horn: 'toot', plate: 'DRIVER', opt: { sound: true, voice: true, lefty: false, all: false }, stat: { parks: 4, bumps: 1, wrong: 0, cones: 0 } };
+    const local = { v: 1, epoch: 0, t: 100, profile: { tag: 'driver', name: 'Driver' }, stars: { 0: 2, 3: 3, 4: 2 }, skills: {}, car: 'muscle', cars: {}, horn: 'beep', plate: 'DRIVER', opt: { sound: true, voice: true, lefty: false, all: false }, stat: { parks: 3, bumps: 0, wrong: 0, cones: 0 } };
     const { ctx, page } = await open(browser, IPAD_L, { tag: 'F', save: local, init: 'window.__sets=[];window.__remote=' + JSON.stringify(remote) + ';window.claude={use:function(n){return new Promise(function(res){setTimeout(function(){res(n==="db"?{doc:function(p){window.__path=p;return{get:function(){return Promise.resolve({exists:true,data:function(){return Object.freeze(window.__remote)}})},set:function(d){window.__sets.push(d);return Promise.resolve()}}}}:{id:function(){return Promise.resolve("u_test123")}})},60)})}};' });
     await page.waitForTimeout(1600);
     const f = await page.evaluate(() => ({ chip: document.querySelector('#home-chip').textContent, line: document.querySelector('#home-save').textContent, path: window.__path, sets: window.__sets.length, stars: window.__T.getS().stars, car: window.__T.getS().car }));
@@ -290,7 +290,7 @@ async function park(page, pick) { // put the car into a stall and let the game n
     check('a short press does not erase', /45 stars/.test(await page.textContent('#home-chip')), await page.textContent('#home-chip'));
     await page.mouse.down(); await page.waitForTimeout(2300); await page.mouse.up(); await page.waitForTimeout(300);
     const after = await page.evaluate(() => ({ chip: document.querySelector('#home-chip').textContent, tag: window.__T.getS().profile.tag, plate: window.__T.getS().plate, epoch: window.__T.getS().epoch > 0, help: window.__T.getS().help, set: window.__T.getS().helpSet }));
-    check('a two second hold erases stars but keeps the name and the help gauges', /^0 stars/.test(after.chip) && after.tag === 'spearcamarus' && after.epoch && after.help.drive === 3 && after.set, JSON.stringify(after));
+    check('a two second hold erases stars but keeps the name and the help gauges', /^0 stars/.test(after.chip) && after.tag === 'driver' && after.epoch && after.help.drive === 3 && after.set, JSON.stringify(after));
     await ctx.close();
   }
 

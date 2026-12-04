@@ -2,13 +2,13 @@
 
 A parking game that teaches reading and math. No ads. Powered by Adlergic Labs.
 
-The whole game is one self-contained web page, `dist/index.html`, that runs in a modern browser on a tablet, phone or computer. It has 40 levels and 11 cars.
+The whole game is one self-contained web page, `docs/index.html`, that runs in a modern browser on a tablet, phone or computer. It has 40 levels and 11 cars.
 
 ## Build
 
 Needs Node 18 or newer. The build installs nothing.
 
-    node build.js          # writes dist/index.html
+    node build.js          # writes docs/index.html, the published game
     node build.js --test   # writes dist/test.html, with the hooks the tests use
 
 ## Layout
@@ -18,7 +18,7 @@ Needs Node 18 or newer. The build installs nothing.
 - `src/js/`: the game code, joined in file-name order
 - `src/brand.json`: outlines of the ParkEd sign logo and the "powered by Adlergic Labs" line. Generated; don't edit by hand.
 - `build.js`: joins everything into one page
-- `dist/index.html`: the built game
+- `docs/`: what GitHub Pages serves: the built game (`index.html`) and its home-screen icon
 - `test/`: the checks below
 
 ## Tests
@@ -41,5 +41,5 @@ Before the browser tests (`shots`, `drive`, `live`):
 
 - Progress is saved under the key `park-it-save-v1`. Don't rename it, or players lose their progress.
 - Andika and Bungee load from Google Fonts. The game falls back to system fonts when they can't load.
-- The default driver profile holds a child's name. Keep this repository private until that changes.
+- A new player starts as "Driver" and sets a name and gamer tag on the License screen.
 - No license has been chosen, so all rights are reserved.

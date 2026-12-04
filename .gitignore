@@ -1,12 +1,10 @@
 # installed packages
 node_modules/
 
-# pictures the tests save, and debugging captures
+# pictures the tests save
 test/shots/
-out/
 
-# rebuilt on demand by build.js
-dist/test.html
-dist/app.js
+# local builds; the published game is docs/index.html
+dist/
 
 .DS_Store

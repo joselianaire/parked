@@ -8,7 +8,7 @@ const path = require('path');
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.route('https://fonts.googleapis.com/**', r => r.abort());
-  const save = { v: 1, epoch: 0, t: 5, profile: { tag: 'spearcamarus', name: 'Elliot Xyan' }, stars: {}, skills: {}, car: 'muscle', cars: {}, horn: 'beep', plate: 'ELLIOT',
+  const save = { v: 1, epoch: 0, t: 5, profile: { tag: 'driver', name: 'Driver' }, stars: {}, skills: {}, car: 'muscle', cars: {}, horn: 'beep', plate: 'DRIVER',
     opt: { sound: false, voice: false, lefty: false, all: true }, stat: { parks: 0, bumps: 0, wrong: 0, cones: 0 }, help: { read: 3, math: 3, drive: 2 }, helpSet: true };
   await page.addInitScript(s => { try { localStorage.setItem('park-it-save-v1', s); } catch (e) {} }, JSON.stringify(save));
   await page.goto('file://' + path.join(__dirname, '../dist/test.html'));

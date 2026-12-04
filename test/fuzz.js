@@ -68,7 +68,7 @@ for (let i = 0; i < A.LEVELS.length; i++) {
   const R = A.roundsOf(i);
   for (let r = 1; r <= R; r++) {
     for (let seed = 1; seed <= 400; seed++) {
-      const lv = A.buildLevel(i, seed * 7919 + i + r * 131, { name: 'Elliot', stage: r / R, lot: 77 + seed }), q = lv.q;
+      const lv = A.buildLevel(i, seed * 7919 + i + r * 131, { name: 'Driver', stage: r / R, lot: 77 + seed }), q = lv.q;
       total++;
       const str = JSON.stringify([q.text, q.eq, q.explain, q.say, q.big, q.bigWord]);
       if (/undefined|NaN/.test(str)) fail(i, seed, 'bad text ' + str, lv);

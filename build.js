@@ -19,4 +19,6 @@ const html = shell.replace('<!--PARKED-->', () => svgParked).replace('<!--POWERE
 fs.mkdirSync(path.join(__dirname, 'dist'), { recursive: true });
 fs.writeFileSync(path.join(__dirname, 'dist', TEST ? 'test.html' : 'index.html'), html);
 if (!TEST) fs.writeFileSync(path.join(__dirname, 'dist', 'app.js'), wrapped);
+// docs/ is the folder GitHub Pages serves: the finished game lives there
+if (!TEST) { fs.mkdirSync(path.join(__dirname, 'docs'), { recursive: true }); fs.writeFileSync(path.join(__dirname, 'docs', 'index.html'), html); }
 console.log('built dist/' + (TEST ? 'test.html' : 'index.html'), (html.length / 1024).toFixed(1) + ' KB');

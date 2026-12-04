@@ -268,7 +268,7 @@ const GEN = {
   spell(r, a, n, env) {
     let w, big = null, text, shown;
     if (a.name) {
-      w = String(env.name || 'Elliot').toUpperCase().replace(/[^A-Z]/g, '').slice(0, n) || 'ELLIOT';
+      w = String(env.name || 'Driver').toUpperCase().replace(/[^A-Z]/g, '').slice(0, n) || 'DRIVER';
       shown = cap(w.toLowerCase());
       text = 'Spell your name. Park on each letter in order.';
     } else {
@@ -424,7 +424,7 @@ const GEN = {
       why: l => `${s + 2 * by} and ${by} more is not ${l}.` };
   },
   story(r, a, n, env) {
-    const op = a.op === 'mix' ? r.pick(['add', 'sub']) : a.op, N = env.name || 'Elliot', top = stageTop(5, a.max, env), low = Math.max(4, stageLow(5, a.max, env));
+    const op = a.op === 'mix' ? r.pick(['add', 'sub']) : a.op, N = env.name || 'Driver', top = stageTop(5, a.max, env), low = Math.max(4, stageLow(5, a.max, env));
     let x, y, c, text;
     if (op === 'add') { c = r.int(low, top); x = r.int(2, c - 2); y = c - x; text = r.pick(ADD_STORIES)(x, y, N); }
     else { x = r.int(low, top); y = r.int(2, x - 2); c = x - y; text = r.pick(SUB_STORIES)(x, y, N); }
