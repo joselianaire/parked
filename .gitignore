@@ -1,0 +1,12 @@
+# installed packages
+node_modules/
+
+# pictures the tests save, and debugging captures
+test/shots/
+out/
+
+# rebuilt on demand by build.js
+dist/test.html
+dist/app.js
+
+.DS_Store

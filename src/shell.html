@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>ParkEd</title>
+<style>
+/*CSS*/
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3l-6.1 3.3 1.4-6.8L2.2 9.1l6.9-.8z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><path d="M6 10V7a6 6 0 1 1 12 0v3h1.5v11h-15V10H6zm2.5 0h7V7a3.5 3.5 0 1 0-7 0v3z"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M16 4l-9 8 9 8z"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M8 4l9 8-9 8z"/></symbol>
+  </defs>
+</svg>
+
+<div id="app">
+  <section id="home" class="screen on" aria-label="Home">
+    <div class="home">
+      <div class="home-top">
+        <h1 class="sign"><!--PARKED--></h1>
+      </div>
+      <div class="home-stall">
+        <canvas id="home-car" aria-hidden="true"></canvas>
+        <div class="chip" id="home-chip">0 stars</div>
+      </div>
+      <div class="home-btns">
+        <button type="button" class="btn big" data-act="play">Drive <small id="home-next">Level 1</small></button>
+        <button type="button" class="btn yellow" data-act="map">Levels</button>
+        <button type="button" class="btn blue" data-act="garage">Garage</button>
+        <button type="button" class="btn white" data-act="profile">License</button>
+        <button type="button" class="btn white" data-act="help">Help level <small id="home-help"></small></button>
+        <div class="home-foot">
+          <span id="home-save"></span>
+          <button type="button" class="linkish" data-act="settings">Grown-ups</button>
+          <div class="credit"><!--POWERED--></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="map" class="screen" aria-label="Levels">
+    <header class="bar">
+      <button type="button" class="btn white sm" data-act="home">Home</button>
+      <h2>Levels</h2>
+      <div class="count"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg><span id="map-stars">0</span></div>
+    </header>
+    <div class="scroll" id="map-list"></div>
+  </section>
+
+  <section id="garage" class="screen" aria-label="Garage">
+    <header class="bar">
+      <button type="button" class="btn white sm" data-act="home">Home</button>
+      <h2>Garage</h2>
+      <div class="count"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg><span id="garage-stars">0</span></div>
+    </header>
+    <div class="garage">
+      <div class="g-stage">
+        <button type="button" class="g-arrow" data-act="car-prev" aria-label="Previous car"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-left"/></svg></button>
+        <div class="g-turn"><canvas id="g-car" aria-hidden="true"></canvas><div class="g-lock" id="g-lock" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg></div></div>
+        <button type="button" class="g-arrow" data-act="car-next" aria-label="Next car"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg></button>
+        <div class="g-info"><div class="g-name" id="g-name">Muscle Car</div><div class="g-status" id="g-status" role="status"></div></div>
+      </div>
+      <div class="g-panel">
+        <div class="tabs" role="tablist" id="g-tabs"></div>
+        <div class="g-opts" id="g-opts"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="profile" class="screen" aria-label="License">
+    <header class="bar">
+      <button type="button" class="btn white sm" data-act="home">Home</button>
+      <h2>License</h2>
+    </header>
+    <div class="scroll">
+      <div class="license">
+        <div class="lic-head">Driver license <small>Parking school</small></div>
+        <div class="lic-photo"><canvas id="lic-car" aria-hidden="true"></canvas></div>
+        <dl class="lic-f">
+          <dt>Gamer tag</dt><dd class="tag" id="lic-tag"></dd>
+          <dt>Name</dt><dd id="lic-name"></dd>
+          <dt>Rank</dt><dd id="lic-rank"></dd>
+          <dt>Stars</dt><dd id="lic-stars"></dd>
+          <dt>Levels</dt><dd id="lic-levels"></dd>
+          <dt>Car</dt><dd id="lic-carname"></dd>
+          <dt>Plate</dt><dd><span class="plate" id="lic-plate"></span></dd>
+        </dl>
+        <button type="button" class="btn white sm lic-edit" data-act="edit-profile">Change name or plate</button>
+      </div>
+      <h3 class="sec-h">Badges</h3>
+      <div class="badges" id="badges"></div>
+      <h3 class="sec-h">Learning report</h3>
+      <div class="report" id="report"></div>
+    </div>
+  </section>
+
+  <section id="game" class="screen" aria-label="Driving">
+    <header id="hud">
+      <button type="button" class="octa" data-act="pause" aria-label="Pause"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pause"/></svg></button>
+      <div id="sign">
+        <div id="sign-body" role="status"></div>
+        <button type="button" class="say" id="btn-say" data-act="say" aria-label="Read it to me" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-speaker"/></svg></button>
+        <button type="button" class="coach-btn" id="btn-coach" data-act="coach" aria-label="Coach: help with this question" hidden><span>?</span></button>
+      </div>
+      <div id="hud-right">
+        <div id="hud-level"></div>
+        <div id="hud-round" role="img" aria-label="Question 1 of 3" hidden></div>
+        <div id="hud-stars" role="img" aria-label="3 of 3 stars left"><svg class="ic" viewBox="0 0 24 24"><use href="#i-star"/></svg><svg class="ic" viewBox="0 0 24 24"><use href="#i-star"/></svg><svg class="ic" viewBox="0 0 24 24"><use href="#i-star"/></svg></div>
+      </div>
+    </header>
+    <div id="stage"><canvas id="cv"></canvas><div id="toast" role="status" aria-live="polite"></div></div>
+    <div id="ctl-steer">
+      <div id="wheel" aria-label="Steering wheel. Press the left side to turn left and the right side to turn right.">
+        <svg id="wheel-rim" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="50" fill="none" stroke="#0e0f12" stroke-width="16"/>
+          <circle cx="60" cy="60" r="50" fill="none" stroke="#454b55" stroke-width="10"/>
+          <path d="M60 60V108M60 60L14 50M60 60L106 50" stroke="#454b55" stroke-width="11" stroke-linecap="round" fill="none"/>
+          <circle cx="60" cy="60" r="18" fill="#0e0f12"/><circle cx="60" cy="60" r="11" fill="#f6c31c"/>
+          <rect x="54.5" y="3" width="11" height="14" rx="3" fill="#f6c31c"/>
+        </svg>
+        <svg class="wheel-hint l" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4l-9 8 9 8z"/></svg>
+        <svg class="wheel-hint r" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l9 8-9 8z"/></svg>
+      </div>
+      <button type="button" class="horn" id="btn-horn" aria-label="Horn">Honk</button>
+    </div>
+    <div id="ctl-pedals">
+      <button type="button" class="pedal back" id="ped-back" aria-label="Back up">Back</button>
+      <button type="button" class="pedal go" id="ped-go" aria-label="Go">Go</button>
+    </div>
+  </section>
+
+  <div id="modal" role="dialog" aria-modal="true"></div>
+</div>
+
+<script>
+// Runs first and stays tiny: if the game cannot start on this device, say so on screen instead of showing nothing.
+(function () {
+  var shown = false;
+  function oops(msg) {
+    if (shown) return;
+    shown = true;
+    try {
+      var b = document.createElement('div');
+      b.id = 'oops'; b.setAttribute('role', 'alert'); b.textContent = msg + ' Tap to hide.';
+      b.onclick = function () { if (b.parentNode) b.parentNode.removeChild(b); shown = false; };
+      (document.body || document.documentElement).appendChild(b);
+    } catch (e) {}
+  }
+  window.addEventListener('error', function (e) {
+    var m = String((e && e.message) || 'unknown problem');
+    if (m.indexOf('ResizeObserver') >= 0) return;
+    oops('The game hit a problem: ' + m + (e && e.lineno ? ' (line ' + e.lineno + ')' : '') + '.');
+  });
+  window.__parkWatch = setTimeout(function () {
+    if (!window.__parkBooted) oops('The game did not start on this device. It may need a newer iPadOS or browser.');
+  }, 6000);
+})();
+</script>
+<script>
+/*JS*/
+</script>
+</body>
+</html>
